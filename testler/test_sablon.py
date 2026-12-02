@@ -115,5 +115,20 @@ class Tablolar(unittest.TestCase):
         self.assertEqual(cizgiler, [])
 
 
+@unittest.skipUnless(GEREKLI, "pymupdf ve typst gerekir")
+class Kutular(unittest.TestCase):
+    """Bilgi kutusunun başlığı metninin ilk satırından ayrılmaz: metin sonraki sayfaya geçerse başlık da geçer."""
+
+    def test_kutu_basligi_sayfa_dibinde_yalniz_kalmaz(self):
+        with tempfile.TemporaryDirectory() as klasor:
+            sayfalar = [satirlar(sayfa) for sayfa in derle("kutular", klasor)]
+        sayfa_basinda = 0
+        for i in range(40):
+            baslik = next(p for p, s in enumerate(sayfalar) if f"Kutu başlığı {i}" in s)
+            metin = next(p for p, s in enumerate(sayfalar) if any(x.startswith(f"Gövde {i} başlıyor") for x in s))
+            self.assertEqual(baslik, metin, f"Kutu başlığı {i} metninden ayrı sayfada")
+            sayfa_basinda += sayfalar[baslik].index(f"Kutu başlığı {i}") <= 2  # üst bilginin hemen altında
+        self.assertGreater(sayfa_basinda, 0, "örnekte sayfa sonuna denk gelen kutu yok: test bir şey sınamıyor")
+
 if __name__ == "__main__":
     unittest.main()

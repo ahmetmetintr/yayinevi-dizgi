@@ -174,12 +174,13 @@
   tablo-elle.update(none)
 }
 
-// Bilgi kutusu (ör. "Uygulamaya Köprü", "Özet"). Tek renk baskıda gri kalır.
+// Bilgi kutusu (ör. "Uygulamaya Köprü", "Özet"). Tek renk baskıda gri kalır. Kutu sayfa sonunda bölünebilir;
+// başlık metninin ilk satırına yapışıktır (sticky), sayfa dibinde yalnız kalmaz.
 #let kutu(baslik: none, renk: luma(40%), zemin: luma(95%), govde) = block(
   width: 100%, inset: (x: 10pt, y: 8pt), above: 1.2em, below: 1.2em, fill: zemin,
   stroke: (left: 2pt + renk), breakable: true, {
     set par(first-line-indent: 0pt)
-    if baslik != none { block(below: 0.6em, strong(baslik)) }
+    if baslik != none { block(below: 0.6em, sticky: true, strong(baslik)) }
     govde
   },
 )

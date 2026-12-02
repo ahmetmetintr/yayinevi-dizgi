@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 -m unittest discover -s testler -q
 python3 -c "import pymupdf" 2>/dev/null && command -v typst >/dev/null \
-  || echo "UYARI: şablon testleri atlandı (pymupdf ya da typst yok): python3 -m pip install --user pymupdf"
+  || echo "UYARI: şablon testleri atlandı (pymupdf ya da typst yok). Kurulum: python3 -m pip install --user pymupdf
+       (Homebrew Python'u \"externally-managed-environment\" derse sonuna --break-system-packages ekleyin)"
 claude plugin validate . >/dev/null && claude plugin validate eklenti >/dev/null && echo "eklenti ve pazar yeri geçerli"
 python3 egitim/uret.py
 asim=0

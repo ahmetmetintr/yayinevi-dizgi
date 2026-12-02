@@ -85,9 +85,11 @@ class Tablolar(unittest.TestCase):
     def tearDownClass(cls):
         cls.klasor.cleanup()
 
-    def bul(self, yazi):
+    def bul(self, yazi, basta=True):
+        """Yazıyla başlayan (basta=False: yazıyı içeren) metin parçaları, sayfasıyla."""
         return [(p, s) for p, sayfa in enumerate(self.pdf) for b in sayfa.get_text("dict")["blocks"]
-                for l in b.get("lines", []) for s in l["spans"] if s["text"].startswith(yazi)]
+                for l in b.get("lines", []) for s in l["spans"]
+                if (s["text"].startswith(yazi) if basta else yazi in s["text"])]
 
     def test_sigan_tablo_bolunmez_basligi_ortali(self):
         (p, _), = self.bul("Tablo 1.")
@@ -98,7 +100,8 @@ class Tablolar(unittest.TestCase):
         self.assertAlmostEqual((satir["bbox"][0] + satir["bbox"][2]) / 2, self.pdf[p].rect.width / 2, delta=3)
 
     def test_tablo_10_punto_sigmayan_kuculur(self):
-        self.assertEqual(round(self.bul("Madde 0")[0][1]["size"], 1), 10.0)
+        # madde imi, PDF'te metinle aynı parçada da ("• Madde 0") ayrı parçada da gelebilir
+        self.assertEqual(round(self.bul("Madde 0", basta=False)[0][1]["size"], 1), 10.0)
         self.assertEqual(round(self.bul("Değer 0")[0][1]["size"], 1), 8.5)
 
     def test_bolunen_tablonun_basligi_ilk_satirla_ayni_sayfada(self):

@@ -90,5 +90,5 @@ eklentinin içinde tutulmaz; eklenti güncellenince kaybolurdu.
 
 ## Bekçiler
 
-`scripts/denetle.sh`: birim ve şablon testleri (typst ve pymupdf yoksa şablon testleri atlanır), eklenti ve pazar yeri doğrulaması (`claude plugin validate`), sayfa
+`scripts/denetle.sh`: birim ve şablon testleri (typst ve pymupdf yoksa şablon testleri atlanır ve uyarı basılır), eklenti ve pazar yeri doğrulaması (`claude plugin validate`), sayfa
 üretimi (her prompt sayfada tam bir kez), dosya boyutu (kaynak ≤ 400, test ≤ 600 satır).

@@ -19,7 +19,7 @@ kopyala-yapıştır promptlarla anlatan **eğitim sayfası**. Depo aynı zamanda
 | `eklenti/skills/atif/` | Atıf dizini: `araclar/` (atif_hazirla.py: PDF → dizin.json; atif_uret.py: denetim, bölüm PDF'leri, Excel; saf modüller atif_kaynakca.py, atif_yapi.py, atif_xlsx.py; atif_ortak.py), `sablon/dizin-ornegi.json` | Kendi `atif_ortak.py`'sine; ağa çıkmaz |
 | `kurulum/` | Windows kurulum betiği (`windows.ps1`, `irm … \| iex` ile) ve çalışma klasörüne konan `CLAUDE.md` şablonu | GitHub'daki `main` dalı (ham dosya adresleri) |
 | `egitim/` | Eğitim sayfası: `sayfa.html` iskelet, `promptlar/KOD-ad.md`, `uret.py` | `eklenti/.claude-plugin/plugin.json` (sürüm) |
-| `testler/` | Birim testleri (tipografi, duzenle, tablo_kur, bolum_pdfleri, tashih, kaynakça, imla, doi, atif) ve şablon testleri (`test_sablon.py`: örnek kitabı derleyip PDF'e bakar), örnek kitaplar (klasik, Vizetek editörlü, gruplu, telif, tablolar) ve örnek kapak | `eklenti/` |
+| `testler/` | Birim testleri (tipografi, duzenle, tablo_kur, bolum_pdfleri, tashih, kaynakça, imla, doi, atif) ve şablon testleri (`test_sablon.py`: örnek kitabı derleyip PDF'e bakar), örnek kitaplar (klasik, Vizetek editörlü, gruplu, telif, tablolar, kutular) ve örnek kapak | `eklenti/` |
 | `scripts/denetle.sh` | Tek denetim komutu | hepsi |
 | `cikti/` | Üretilen dosyalar (git dışında, elle düzenlenmez) | — |
 
@@ -90,5 +90,5 @@ eklentinin içinde tutulmaz; eklenti güncellenince kaybolurdu.
 
 ## Bekçiler
 
-`scripts/denetle.sh`: birim ve şablon testleri (typst ve pymupdf yoksa şablon testleri atlanır), eklenti ve pazar yeri doğrulaması (`claude plugin validate`), sayfa
+`scripts/denetle.sh`: birim ve şablon testleri (typst ve pymupdf yoksa şablon testleri atlanır ve uyarı basılır), eklenti ve pazar yeri doğrulaması (`claude plugin validate`), sayfa
 üretimi (her prompt sayfada tam bir kez), dosya boyutu (kaynak ≤ 400, test ≤ 600 satır).

@@ -2,7 +2,8 @@
 
 > Bu dosya Dizgi çalışma klasöründe durur. Dizgi, tashih ve kapak skill'leri onu her işte okur; buradaki değer
 > skill'lerin varsayılanını geçersiz kılar. "Yayınevimizin kurallarını öğren" promptuyla gözden geçirilir.
-> Durum: ÖN DOLDURULDU (19.11.2026), Vizetek'in dizgi revizyon istekleriyle güncellendi (20.11.2026) — kaynaklar:
+> Durum: ÖN DOLDURULDU (19.11.2026), Vizetek'in dizgi revizyon istekleriyle (20.11.2026) ve sorularımıza yanıtıyla
+> (28.11.2026: logo, renkler, bölüm DOI'si, Crossref, kapak, künye) güncellendi — kaynaklar:
 > vizetek.com.tr, Vizetek 2026 Yazım Kılavuzu, 16×24 Örnek Kitap Yazım Şablonu, Vizetek'in dizdiği bir kitabın
 > ölçümü, "Dizgi İçin Revize Edilmesi Gereken Komutlar ve Öneriler" (Vizetek, 20.11.2026). [TEYİT] yazan yerleri
 > yayınevi onaylamalı.
@@ -17,8 +18,13 @@
   bölümleri, kapak tasarımı, elektronik, mekanik, fotokopi, manyetik, kayıt ya da başka yöntemlerle
   çoğaltılamaz, basılamaz, dağıtılamaz. Bu kitap, basılı ve elektronik (e-kitap) formatlarında
   yayımlanmaktadır. Kitap içeriğinin tüm sorumluluğu yazar(lar)ına aittir."
-- Logo: Dizgi klasörüne `logo.png` olarak konur (yayınevinden alınır).
-- DOI: kitaba ve editörlü kitapta her bölüme ayrı DOI (Crossref). Ayrıntı aşağıda, "DOI ve Crossref".
+- Logo: Vizetek'in resmî vektör logosu (siyah-beyaz takım, Kasım 2025 sürümü; Vizetek 28.11.2026'da verdi). Dizgi
+  klasörüne `logo.svg` olarak konur (siyah; yoksa `logo.png`), iç kapakta ve künyede basılır. Logonun yazısı şekle
+  çevrilmiştir: yazı tipi gerekmez.
+- Kurumsal renkler (Vizetek, 28.11.2026): mavi #033e74 · gri #dbdbdb · krem #fff9ef. İç baskı tek renk olduğu için
+  yalnız kapakta ve e-kitabın renkli öğelerinde kullanılır.
+- DOI: kitaba DOI (Crossref); editörlü kitapta bölümlere ayrı DOI 2027'den itibaren (Vizetek, 28.11.2026). Ayrıntı
+  aşağıda, "DOI ve Crossref".
 - Yayın alanları: eğitim bilimleri, sağlık bilimleri (diş hekimliği, hemşirelik, eczacılık, fizyoterapi),
   sosyal ve beşerî bilimler, fen ve mühendislik, spor, hukuk, ilahiyat, filoloji, güzel sanatlar, ziraat,
   mimarlık, veterinerlik; YDS-YÖKDİL ve çocuk kitapları. Ağırlık editörlü akademik kitaplarda (bölüm çağrısı).
@@ -89,6 +95,10 @@
 - Atıf bülteni için tek dosya: kitap jeneriği + her bölümün ilk sayfası ve kaynakçası (aynı araç).
 
 ## Kapak
+- E-kitap kapağı: yalnız ön kapak (Vizetek, 28.11.2026: sistem e-kitap üzerinden işliyor); arka kapak, sırt ve açık
+  kapak (yatay) web için verilmez. Basılı kitapta açık kapak aşağıdaki kurallarla.
+- Renk ve yazı: kurumsal renkler yukarıda (Yayınevi); logonun yazı tipi LT Wave, yardımcı yazı tipi Poppins (ikisi de
+  ücretsiz, OFL; Vizetek'in logo dosyalarıyla geldi).
 - Arka kapak tanıtım yazısı: 100–150 sözcük, editörden (yazar ya da editör yazar; uydurulmaz)
 - Sırt yazısının yönü: [TEYİT] · Sırtta sıra: yazar/editör · kitap adı · logo
 - Taşma payı: 3 mm · Renk: CMYK · ISBN barkodu arka kapakta (yayınevinden)
@@ -108,13 +118,18 @@
 ## DOI ve Crossref (doi skill'i)
 - Crossref üyeliği: Vizetek Publishing Company, üye no 33161, önek `10.54637`.
 - Kitap DOI'si: `10.54637/vizetek.<ISBN, tiresiz>` (ör. 10.54637/vizetek.9786253825409).
-- Bölüm DOI'si (editörlü kitap; Kasım 2026'da başladı): `<kitap DOI>.ch1`, `.ch2` … → `--bolum-eki .ch{no}`.
+- Bölüm DOI'si (editörlü kitap): Vizetek'e göre (28.11.2026) bölümlere henüz ayrı DOI verilmiyor; 2027'den itibaren
+  verilecek. Önerilen kalıp `<kitap DOI>.ch1`, `.ch2` … → `--bolum-eki .ch{no}` [TEYİT: 2027 kalıbı bu mu].
 - Bölüm DOI'sinin adresi: bölümün sitede kendi sayfası yok; şimdilik kitabın vizetek.com.tr sayfası. Bölüm sayfaları
   açılınca adresler doldurulup kitap yeniden yüklenir.
 - Kayıt yolu: XML yüklemesi; önce test.crossref.org, sonuç temizse doi.crossref.org. Yüklemeyi hesabı olan kişi yapar.
+  Bugüne dek kitapların DOI'si Librarytürk üzerinden alınıp yüklendi; Crossref hesabını şimdilik Vizetek'te tek kişi
+  kullanıyor. Vizetek yakında yeni kitapları ve bölümleri doğrudan Crossref'e kaydetmeye başlayacak (28.11.2026).
 - Crossref'te yayınevi adı: Vizetek Yayıncılık · yayın yeri: Ankara · dil: tr
 - Crossref bildirim e-postası (yükleme sonucu buraya gelir): [TEYİT]
-- Bölüm DOI'si bölümün ilk sayfasına basılıyor mu, basılıyorsa nereye: [TEYİT]
+- Bölüm DOI'si (2027'den) üst bilginin sağ tarafına basılır (Vizetek, 28.11.2026). [TEYİT: bölümün her sayfasında mı,
+  yalnız ilk sayfasında mı; bugünkü üst bilgi ortalı kitap adı olduğu için yerleşim örnek sayfayla onaylanmalı. Şablon
+  desteği 2027 kitaplarından önce eklenecek]
 
 ## Atıf dizini (atif skill'i)
 - Dizin yayınevinin kendisinindir: `Dizgi/atif-dizini/` klasöründe `dizin.json` (tek kaynak), `atif-dizini.xlsx`
@@ -128,6 +143,10 @@ ISBN · E-ISBN · DOI · telif notu · Yayın Tasarımcısı / Koordinatörü ·
 (Şehir | Ay Yıl) · e-kitapta: Materyal Türü: Elektronik Kitap (Çevrim içi / Web tabanlı), Elektronik Yayın
 Formatı: PDF, Elektronik Yayın Tipi: Adobe Ebook Reader · logo · adres, telefon, web, e-posta · Yayıncı
 Sertifika No: 41575
+
+Kitap kataloglama bilgileri: Vizetek, Clarivate Book Citation Index (BKCI) hedefiyle künyelere kitap kataloglama
+bilgilerini ekleyecek (28.11.2026). [TEYİT: hangi bilgi (Millî Kütüphane'nin yayın öncesi kataloglama kaydı mı, LC ya
+da Dewey sınıflaması mı), metni kim verir, künyede nereye]
 
 ## Notlar
 -

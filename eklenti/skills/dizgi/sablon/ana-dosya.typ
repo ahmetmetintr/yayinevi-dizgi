@@ -12,7 +12,7 @@
   ucuncu-satir: none,
   yazar: "[DOLDUR: Yazar adı ya da Editör: Unvan Ad SOYAD]",
   yayinevi: "[DOLDUR: Yayınevi adı]",
-  logo: none, // ör. "logo.png" (kitap klasöründe)
+  logo: none, // ör. "logo.svg" ya da "logo.png" (kitap klasöründe; vektör olan SVG tercih edilir)
   kunye: (
     ("ISBN", "[DOLDUR]"),
     ("E-ISBN", "[DOLDUR]"),
